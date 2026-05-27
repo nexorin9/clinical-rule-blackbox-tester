@@ -1,0 +1,54 @@
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# Python virtual environments
+venv/
+.venv/
+ENV/
+env/
+
+# Node.js
+node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+*.egg-info/
+
+# Testing
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Data (keep seed data, exclude runtime outputs)
+data/outputs/
+data/*.db
+
+# Next.js / Nuxt
+.next/
+.nuxt/
+
+# Rust/Cargo
+target/
+
+# Cache directories
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+
+# Round metadata (not project content)
+score.json

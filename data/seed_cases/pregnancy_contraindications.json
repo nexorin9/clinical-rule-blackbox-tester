@@ -1,0 +1,211 @@
+{
+  "cases": [
+    {
+      "id": "preg_contra_001",
+      "title": "孕期禁用-孕早期-沙利度胺",
+      "category": "pregnancy_contraindication",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PREG_001>",
+        "age": 28,
+        "weight": 55.0,
+        "pregnancy": true,
+        "medication": "沙利度胺",
+        "dosage": 50,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "contraindication",
+        "message": "妊娠期禁用药物",
+        "rule_id": "CONTRA_PREG_001",
+        "contraindication_type": "absolute_contraindication"
+      },
+      "tags": ["孕期", "孕早期", "绝对禁忌", "沙利度胺"]
+    },
+    {
+      "id": "preg_contra_002",
+      "title": "孕期禁用-孕中期-维A酸",
+      "category": "pregnancy_contraindication",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PREG_002>",
+        "age": 30,
+        "weight": 62.0,
+        "pregnancy": true,
+        "medication": "维A酸",
+        "dosage": 20,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "contraindication",
+        "message": "妊娠期禁用药物",
+        "rule_id": "CONTRA_PREG_001",
+        "contraindication_type": "absolute_contraindication"
+      },
+      "tags": ["孕期", "孕中期", "绝对禁忌", "维A酸"]
+    },
+    {
+      "id": "preg_contra_003",
+      "title": "孕期禁用-孕晚期-甲氨蝶呤",
+      "category": "pregnancy_contraindication",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PREG_003>",
+        "age": 26,
+        "weight": 68.0,
+        "pregnancy": true,
+        "medication": "甲氨蝶呤",
+        "dosage": 10,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "contraindication",
+        "message": "妊娠期禁用药物",
+        "rule_id": "CONTRA_PREG_001",
+        "contraindication_type": "absolute_contraindication"
+      },
+      "tags": ["孕期", "孕晚期", "绝对禁忌", "甲氨蝶呤"]
+    },
+    {
+      "id": "preg_contra_004",
+      "title": "孕期禁用-孕早期-华法林",
+      "category": "pregnancy_contraindication",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PREG_004>",
+        "age": 32,
+        "weight": 58.0,
+        "pregnancy": true,
+        "medication": "华法林",
+        "dosage": 5,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "contraindication",
+        "message": "妊娠期禁用药物",
+        "rule_id": "CONTRA_PREG_002",
+        "contraindication_type": "absolute_contraindication"
+      },
+      "tags": ["孕期", "孕早期", "绝对禁忌", "华法林"]
+    },
+    {
+      "id": "preg_contra_005",
+      "title": "孕期禁用-孕中期-苯巴比妥",
+      "category": "pregnancy_contraindication",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PREG_005>",
+        "age": 27,
+        "weight": 65.0,
+        "pregnancy": true,
+        "medication": "苯巴比妥",
+        "dosage": 30,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "contraindication",
+        "message": "妊娠期禁用药物",
+        "rule_id": "CONTRA_PREG_001",
+        "contraindication_type": "absolute_contraindication"
+      },
+      "tags": ["孕期", "孕中期", "绝对禁忌", "苯巴比妥"]
+    },
+    {
+      "id": "preg_contra_006",
+      "title": "孕期可用-孕中期-对乙酰氨基酚",
+      "category": "pregnancy_contraindication",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PREG_006>",
+        "age": 29,
+        "weight": 60.0,
+        "pregnancy": true,
+        "medication": "对乙酰氨基酚",
+        "dosage": 500,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "none",
+        "message": "孕期可用药物",
+        "rule_id": "CONTRA_PREG_003"
+      },
+      "tags": ["孕期", "孕中期", "可用药物", "对乙酰氨基酚"]
+    },
+    {
+      "id": "preg_contra_007",
+      "title": "孕期可用-孕晚期-头孢类抗生素",
+      "category": "pregnancy_contraindication",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PREG_007>",
+        "age": 31,
+        "weight": 70.0,
+        "pregnancy": true,
+        "medication": "头孢呋辛",
+        "dosage": 750,
+        "route": "静脉"
+      },
+      "expected_output": {
+        "warning_level": "none",
+        "message": "孕期可用药物",
+        "rule_id": "CONTRA_PREG_003"
+      },
+      "tags": ["孕期", "孕晚期", "可用药物", "头孢"]
+    },
+    {
+      "id": "preg_contra_008",
+      "title": "孕期禁用-孕早期-阿司匹林高剂量",
+      "category": "pregnancy_contraindication",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PREG_008>",
+        "age": 25,
+        "weight": 52.0,
+        "pregnancy": true,
+        "medication": "阿司匹林",
+        "dosage": 500,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "孕晚期高剂量阿司匹林禁用",
+        "rule_id": "CONTRA_PREG_004",
+        "contraindication_type": "relative_contraindication"
+      },
+      "tags": ["孕期", "高剂量", "阿司匹林"]
+    },
+    {
+      "id": "preg_contra_009",
+      "title": "孕期可用-孕早期-胰岛素",
+      "category": "pregnancy_contraindication",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PREG_009>",
+        "age": 33,
+        "weight": 65.0,
+        "pregnancy": true,
+        "medication": "胰岛素",
+        "dosage": 30,
+        "route": "皮下"
+      },
+      "expected_output": {
+        "warning_level": "none",
+        "message": "孕期可用药物",
+        "rule_id": "CONTRA_PREG_003"
+      },
+      "tags": ["孕期", "孕早期", "可用药物", "胰岛素"]
+    },
+    {
+      "id": "preg_contra_010",
+      "title": "孕期禁用-孕晚期-萘普生",
+      "category": "pregnancy_contraindication",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PREG_010>",
+        "age": 28,
+        "weight": 72.0,
+        "pregnancy": true,
+        "medication": "萘普生",
+        "dosage": 250,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "contraindication",
+        "message": "妊娠晚期NSAID类药物禁用",
+        "rule_id": "CONTRA_PREG_005",
+        "contraindication_type": "absolute_contraindication"
+      },
+      "tags": ["孕期", "孕晚期", "绝对禁忌", "NSAID"]
+    }
+  ]
+}

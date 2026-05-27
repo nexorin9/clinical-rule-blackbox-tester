@@ -1,0 +1,243 @@
+{
+  "cases": [
+    {
+      "id": "drug_interact_001",
+      "title": "药物相互作用-抗菌药×镇静剂-阿莫西林+地西泮",
+      "category": "drug_interaction",
+      "input_data": {
+        "patient_id": "<EXAMPLE_INTERACT_001>",
+        "age": 45,
+        "weight": 70.0,
+        "pregnancy": false,
+        "medication": "阿莫西林",
+        "dosage": 500,
+        "route": "口服",
+        "concurrent_medications": [
+          {"name": "地西泮", "dosage": 5, "route": "口服"}
+        ]
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "抗菌药与镇静剂存在潜在相互作用",
+        "rule_id": "DRUG_INTERACT_001",
+        "interaction_type": "antibiotic_sedative"
+      },
+      "tags": ["药物相互作用", "抗菌药", "镇静剂", "阿莫西林"]
+    },
+    {
+      "id": "drug_interact_002",
+      "title": "药物相互作用-抗凝药×NSAID-华法林+布洛芬",
+      "category": "drug_interaction",
+      "input_data": {
+        "patient_id": "<EXAMPLE_INTERACT_002>",
+        "age": 62,
+        "weight": 68.0,
+        "pregnancy": false,
+        "medication": "华法林",
+        "dosage": 5,
+        "route": "口服",
+        "concurrent_medications": [
+          {"name": "布洛芬", "dosage": 400, "route": "口服"}
+        ]
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "抗凝药与NSAID联用增加出血风险",
+        "rule_id": "DRUG_INTERACT_002",
+        "interaction_type": "anticoagulant_nsaid"
+      },
+      "tags": ["药物相互作用", "抗凝药", "NSAID", "华法林"]
+    },
+    {
+      "id": "drug_interact_003",
+      "title": "药物相互作用-降糖药×β受体阻滞剂-二甲双胍+美托洛尔",
+      "category": "drug_interaction",
+      "input_data": {
+        "patient_id": "<EXAMPLE_INTERACT_003>",
+        "age": 55,
+        "weight": 82.0,
+        "pregnancy": false,
+        "medication": "二甲双胍",
+        "dosage": 500,
+        "route": "口服",
+        "concurrent_medications": [
+          {"name": "美托洛尔", "dosage": 25, "route": "口服"}
+        ]
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "降糖药与β受体阻滞剂联用可能掩盖低血糖症状",
+        "rule_id": "DRUG_INTERACT_003",
+        "interaction_type": "hypoglycemic_beta_blocker"
+      },
+      "tags": ["药物相互作用", "降糖药", "β受体阻滞剂", "二甲双胍"]
+    },
+    {
+      "id": "drug_interact_004",
+      "title": "药物相互作用-ACE抑制剂×保钾利尿剂-贝那普利+螺内酯",
+      "category": "drug_interaction",
+      "input_data": {
+        "patient_id": "<EXAMPLE_INTERACT_004>",
+        "age": 58,
+        "weight": 75.0,
+        "pregnancy": false,
+        "medication": "贝那普利",
+        "dosage": 10,
+        "route": "口服",
+        "concurrent_medications": [
+          {"name": "螺内酯", "dosage": 20, "route": "口服"}
+        ]
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "ACE抑制剂与保钾利尿剂联用需监测血钾",
+        "rule_id": "DRUG_INTERACT_004",
+        "interaction_type": "acei_potassium_sparing"
+      },
+      "tags": ["药物相互作用", "ACE抑制剂", "保钾利尿剂", "贝那普利"]
+    },
+    {
+      "id": "drug_interact_005",
+      "title": "药物相互作用-大环内酯×他汀-阿奇霉素+阿托伐他汀",
+      "category": "drug_interaction",
+      "input_data": {
+        "patient_id": "<EXAMPLE_INTERACT_005>",
+        "age": 50,
+        "weight": 78.0,
+        "pregnancy": false,
+        "medication": "阿奇霉素",
+        "dosage": 250,
+        "route": "口服",
+        "concurrent_medications": [
+          {"name": "阿托伐他汀", "dosage": 20, "route": "口服"}
+        ]
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "大环内酯类抗生素与他汀联用增加横纹肌溶解风险",
+        "rule_id": "DRUG_INTERACT_005",
+        "interaction_type": "macrolide_statin"
+      },
+      "tags": ["药物相互作用", "大环内酯", "他汀", "阿奇霉素"]
+    },
+    {
+      "id": "drug_interact_006",
+      "title": "药物相互作用-无相互作用-头孢+对乙酰氨基酚",
+      "category": "drug_interaction",
+      "input_data": {
+        "patient_id": "<EXAMPLE_INTERACT_006>",
+        "age": 35,
+        "weight": 65.0,
+        "pregnancy": false,
+        "medication": "头孢克肟",
+        "dosage": 200,
+        "route": "口服",
+        "concurrent_medications": [
+          {"name": "对乙酰氨基酚", "dosage": 500, "route": "口服"}
+        ]
+      },
+      "expected_output": {
+        "warning_level": "none",
+        "message": "无已知的药物相互作用",
+        "rule_id": "DRUG_INTERACT_006"
+      },
+      "tags": ["药物相互作用", "无相互作用", "头孢克肟"]
+    },
+    {
+      "id": "drug_interact_007",
+      "title": "药物相互作用-喹诺酮×抗酸剂-左氧氟沙星+氢氧化铝",
+      "category": "drug_interaction",
+      "input_data": {
+        "patient_id": "<EXAMPLE_INTERACT_007>",
+        "age": 42,
+        "weight": 72.0,
+        "pregnancy": false,
+        "medication": "左氧氟沙星",
+        "dosage": 500,
+        "route": "口服",
+        "concurrent_medications": [
+          {"name": "氢氧化铝", "dosage": 300, "route": "口服"}
+        ]
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "喹诺酮类与含铝抗酸剂同服降低吸收",
+        "rule_id": "DRUG_INTERACT_007",
+        "interaction_type": "fluoroquinolone_antacid"
+      },
+      "tags": ["药物相互作用", "喹诺酮", "抗酸剂", "左氧氟沙星"]
+    },
+    {
+      "id": "drug_interact_008",
+      "title": "药物相互作用-镇痛药×酒精-曲马多+红酒",
+      "category": "drug_interaction",
+      "input_data": {
+        "patient_id": "<EXAMPLE_INTERACT_008>",
+        "age": 48,
+        "weight": 68.0,
+        "pregnancy": false,
+        "medication": "曲马多",
+        "dosage": 50,
+        "route": "口服",
+        "concurrent_medications": [
+          {"name": "酒精", "dosage": 100, "route": "口服"}
+        ]
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "镇痛药与酒精联用增加中枢抑制风险",
+        "rule_id": "DRUG_INTERACT_008",
+        "interaction_type": "analgesic_alcohol"
+      },
+      "tags": ["药物相互作用", "镇痛药", "酒精", "曲马多"]
+    },
+    {
+      "id": "drug_interact_009",
+      "title": "药物相互作用-抗抑郁药×MAO抑制剂-氟西汀+苯乙肼",
+      "category": "drug_interaction",
+      "input_data": {
+        "patient_id": "<EXAMPLE_INTERACT_009>",
+        "age": 38,
+        "weight": 60.0,
+        "pregnancy": false,
+        "medication": "氟西汀",
+        "dosage": 20,
+        "route": "口服",
+        "concurrent_medications": [
+          {"name": "苯乙肼", "dosage": 15, "route": "口服"}
+        ]
+      },
+      "expected_output": {
+        "warning_level": "contraindication",
+        "message": "SSRI与MAO抑制剂联用可致5-羟色胺综合征",
+        "rule_id": "DRUG_INTERACT_009",
+        "interaction_type": "ssri_maoi"
+      },
+      "tags": ["药物相互作用", "抗抑郁药", "MAO抑制剂", "氟西汀"]
+    },
+    {
+      "id": "drug_interact_010",
+      "title": "药物相互作用-糖皮质激素×NSAID-泼尼松+萘普生",
+      "category": "drug_interaction",
+      "input_data": {
+        "patient_id": "<EXAMPLE_INTERACT_010>",
+        "age": 52,
+        "weight": 70.0,
+        "pregnancy": false,
+        "medication": "泼尼松",
+        "dosage": 10,
+        "route": "口服",
+        "concurrent_medications": [
+          {"name": "萘普生", "dosage": 250, "route": "口服"}
+        ]
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "糖皮质激素与NSAID联用增加消化道出血风险",
+        "rule_id": "DRUG_INTERACT_010",
+        "interaction_type": "corticosteroid_nsaid"
+      },
+      "tags": ["药物相互作用", "糖皮质激素", "NSAID", "泼尼松"]
+    }
+  ]
+}

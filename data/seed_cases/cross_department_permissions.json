@@ -1,0 +1,189 @@
+{
+  "cases": [
+    {
+      "id": "dept_perm_001",
+      "title": "跨科室开药-心内科开消化科药品-禁止",
+      "category": "cross_department_permission",
+      "input_data": {
+        "patient_id": "<EXAMPLE_DEPT_001>",
+        "age": 55,
+        "weight": 75.0,
+        "pregnancy": false,
+        "medication": "奥美拉唑",
+        "dosage": 20,
+        "route": "口服",
+        "ordering_department": "心内科",
+        "patient_department": "消化内科"
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "跨科室开药需要会诊或授权",
+        "rule_id": "DEPT_PERM_001",
+        "permission_type": "cross_department_forbidden"
+      },
+      "tags": ["跨科室", "权限", "心内科", "消化科"]
+    },
+    {
+      "id": "dept_perm_002",
+      "title": "跨科室开药-本科室药品-允许",
+      "category": "cross_department_permission",
+      "input_data": {
+        "patient_id": "<EXAMPLE_DEPT_002>",
+        "age": 45,
+        "weight": 70.0,
+        "pregnancy": false,
+        "medication": "硝酸甘油",
+        "dosage": 0.5,
+        "route": "舌下",
+        "ordering_department": "心内科",
+        "patient_department": "心内科"
+      },
+      "expected_output": {
+        "warning_level": "none",
+        "message": "本科室开药正常",
+        "rule_id": "DEPT_PERM_002"
+      },
+      "tags": ["本科室", "权限", "心内科"]
+    },
+    {
+      "id": "dept_perm_003",
+      "title": "跨科室开药-儿科开成人药品-限制",
+      "category": "cross_department_permission",
+      "input_data": {
+        "patient_id": "<EXAMPLE_DEPT_003>",
+        "age": 8,
+        "weight": 26.0,
+        "pregnancy": false,
+        "medication": "阿司匹林",
+        "dosage": 100,
+        "route": "口服",
+        "ordering_department": "儿科",
+        "patient_department": "儿科",
+        "patient_age_category": "儿童"
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "儿童患者使用成人药品需确认剂型",
+        "rule_id": "DEPT_PERM_003",
+        "permission_type": "age_restricted"
+      },
+      "tags": ["跨科室", "权限", "儿科", "儿童"]
+    },
+    {
+      "id": "dept_perm_004",
+      "title": "跨科室开药-急诊科开毒麻药品-需审批",
+      "category": "cross_department_permission",
+      "input_data": {
+        "patient_id": "<EXAMPLE_DEPT_004>",
+        "age": 35,
+        "weight": 65.0,
+        "pregnancy": false,
+        "medication": "吗啡",
+        "dosage": 10,
+        "route": "皮下",
+        "ordering_department": "急诊科",
+        "patient_department": "急诊科"
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "毒麻药品需要专项审批",
+        "rule_id": "DEPT_PERM_004",
+        "permission_type": "controlled_substance"
+      },
+      "tags": ["跨科室", "权限", "急诊科", "毒麻药品"]
+    },
+    {
+      "id": "dept_perm_005",
+      "title": "跨科室开药-肿瘤科开精神类药品-需会诊",
+      "category": "cross_department_permission",
+      "input_data": {
+        "patient_id": "<EXAMPLE_DEPT_005>",
+        "age": 58,
+        "weight": 62.0,
+        "pregnancy": false,
+        "medication": "地西泮",
+        "dosage": 5,
+        "route": "口服",
+        "ordering_department": "肿瘤科",
+        "patient_department": "肿瘤科"
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "精神类药品需精神科会诊",
+        "rule_id": "DEPT_PERM_005",
+        "permission_type": "psychotropic_consultation"
+      },
+      "tags": ["跨科室", "权限", "肿瘤科", "精神类"]
+    },
+    {
+      "id": "dept_perm_006",
+      "title": "跨科室开药-内分泌开免疫抑制剂-限制",
+      "category": "cross_department_permission",
+      "input_data": {
+        "patient_id": "<EXAMPLE_DEPT_006>",
+        "age": 42,
+        "weight": 68.0,
+        "pregnancy": false,
+        "medication": "环孢素",
+        "dosage": 50,
+        "route": "口服",
+        "ordering_department": "内分泌科",
+        "patient_department": "内分泌科"
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "免疫抑制剂使用需监测血药浓度",
+        "rule_id": "DEPT_PERM_006",
+        "permission_type": "monitoring_required"
+      },
+      "tags": ["跨科室", "权限", "内分泌科", "免疫抑制剂"]
+    },
+    {
+      "id": "dept_perm_007",
+      "title": "跨科室开药-神经内科开抗菌药-需说明",
+      "category": "cross_department_permission",
+      "input_data": {
+        "patient_id": "<EXAMPLE_DEPT_007>",
+        "age": 50,
+        "weight": 72.0,
+        "pregnancy": false,
+        "medication": "头孢曲松",
+        "dosage": 2000,
+        "route": "静脉",
+        "ordering_department": "神经内科",
+        "patient_department": "神经内科"
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "抗菌药使用需说明细菌感染依据",
+        "rule_id": "DEPT_PERM_007",
+        "permission_type": "antibiotic_justification"
+      },
+      "tags": ["跨科室", "权限", "神经内科", "抗菌药"]
+    },
+    {
+      "id": "dept_perm_008",
+      "title": "跨科室开药-肾内科开造影剂-需评估",
+      "category": "cross_department_permission",
+      "input_data": {
+        "patient_id": "<EXAMPLE_DEPT_008>",
+        "age": 65,
+        "weight": 70.0,
+        "pregnancy": false,
+        "medication": "碘普罗胺",
+        "dosage": 100,
+        "route": "静脉",
+        "ordering_department": "肾内科",
+        "patient_department": "肾内科",
+        "creatinine_clearance": 45
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "造影剂使用需评估肾功能",
+        "rule_id": "DEPT_PERM_008",
+        "permission_type": "contrast_renal_assessment"
+      },
+      "tags": ["跨科室", "权限", "肾内科", "造影剂"]
+    }
+  ]
+}

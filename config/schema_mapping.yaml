@@ -1,0 +1,93 @@
+# Schema mapping configuration for different HIS/CDSS vendors
+# Maps vendor-specific field names to our standard CDSS_RESULT format
+
+# Default mapping (used when vendor is unknown or as fallback)
+default:
+  warning_level:
+    standard: "warning_level"
+    alternatives: ["alert_level", "severity", "alert", "level"]
+    default_value: "ok"
+  message:
+    standard: "message"
+    alternatives: ["msg", "alert_message", "description", "text"]
+    default_value: ""
+  rule_id:
+    standard: "rule_id"
+    alternatives: ["ruleId", "rule_id", "id", "rule_identifier"]
+    default_value: null
+  contraindication_type:
+    standard: "contraindication_type"
+    alternatives: ["contraindicationType", "type", "category"]
+    default_value: null
+  triggered_rules:
+    standard: "triggered_rules"
+    alternatives: ["rules", "triggered_rules_list", "rules_triggered"]
+    default_value: []
+
+# Vendor-specific mappings
+# These override the default mapping when the vendor is specified
+vendors:
+  his_mock:
+    description: "Mock HIS adapter (already uses standard format)"
+    # No mapping needed - already standard
+
+  vendor_a:
+    description: "Vendor A HIS system"
+    warning_level:
+      field: "alert_level"
+    message:
+      field: "alert_message"
+    rule_id:
+      field: "ruleId"
+    contraindication_type:
+      field: "alert_category"
+    triggered_rules:
+      field: "rules_triggered"
+
+  vendor_b:
+    description: "Vendor B CDSS"
+    warning_level:
+      field: "severity"
+      value_map:
+        1: "ok"
+        2: "warning"
+        3: "contraindication"
+        4: "error"
+    message:
+      field: "msg"
+    rule_id:
+      field: "rule_identifier"
+    contraindication_type:
+      field: "type"
+    triggered_rules:
+      field: "rules"
+
+  vendor_c:
+    description: "Vendor C integrated HIS"
+    warning_level:
+      field: "level"
+      value_map:
+        "normal": "ok"
+        "warn": "warning"
+        "contra": "contraindication"
+        "err": "error"
+    message:
+      field: "text"
+    rule_id:
+      field: "id"
+    contraindication_type:
+      field: "category"
+    triggered_rules:
+      field: "rules_list"
+
+# Field type conversions
+conversions:
+  warning_level:
+    to_string: true
+    normalize_case: true
+  rule_id:
+    to_string: true
+    null_if_empty: true
+  triggered_rules:
+    to_list: true
+    split_by: ","

@@ -1,0 +1,209 @@
+{
+  "cases": [
+    {
+      "id": "ped_dose_001",
+      "title": "儿童剂量-年龄6岁-剂量在上限内",
+      "category": "pediatric_dosage",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PED_001>",
+        "age": 6,
+        "weight": 20.5,
+        "pregnancy": false,
+        "medication": "阿莫西林",
+        "dosage": 200,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "none",
+        "message": "剂量正常",
+        "rule_id": "PED_001"
+      },
+      "tags": ["儿童", "剂量正常", "阿莫西林"]
+    },
+    {
+      "id": "ped_dose_002",
+      "title": "儿童剂量-年龄6岁-剂量超出上限",
+      "category": "pediatric_dosage",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PED_002>",
+        "age": 6,
+        "weight": 20.5,
+        "pregnancy": false,
+        "medication": "阿莫西林",
+        "dosage": 350,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "儿童剂量超出上限",
+        "rule_id": "PED_002",
+        "contraindication_type": "dosage_exceeded"
+      },
+      "tags": ["儿童", "剂量超限", "阿莫西林"]
+    },
+    {
+      "id": "ped_dose_003",
+      "title": "儿童剂量-年龄8岁-剂量在上限内",
+      "category": "pediatric_dosage",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PED_003>",
+        "age": 8,
+        "weight": 26.0,
+        "pregnancy": false,
+        "medication": "头孢克洛",
+        "dosage": 250,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "none",
+        "message": "剂量正常",
+        "rule_id": "PED_001"
+      },
+      "tags": ["儿童", "剂量正常", "头孢克洛"]
+    },
+    {
+      "id": "ped_dose_004",
+      "title": "儿童剂量-年龄8岁-剂量超出上限",
+      "category": "pediatric_dosage",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PED_004>",
+        "age": 8,
+        "weight": 26.0,
+        "pregnancy": false,
+        "medication": "头孢克洛",
+        "dosage": 400,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "儿童剂量超出上限",
+        "rule_id": "PED_002",
+        "contraindication_type": "dosage_exceeded"
+      },
+      "tags": ["儿童", "剂量超限", "头孢克洛"]
+    },
+    {
+      "id": "ped_dose_005",
+      "title": "儿童剂量-年龄11岁-剂量在上限内",
+      "category": "pediatric_dosage",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PED_005>",
+        "age": 11,
+        "weight": 38.0,
+        "pregnancy": false,
+        "medication": "布洛芬",
+        "dosage": 300,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "none",
+        "message": "剂量正常",
+        "rule_id": "PED_001"
+      },
+      "tags": ["儿童", "剂量正常", "布洛芬"]
+    },
+    {
+      "id": "ped_dose_006",
+      "title": "儿童剂量-年龄11岁-剂量超出上限",
+      "category": "pediatric_dosage",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PED_006>",
+        "age": 11,
+        "weight": 38.0,
+        "pregnancy": false,
+        "medication": "布洛芬",
+        "dosage": 500,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "儿童剂量超出上限",
+        "rule_id": "PED_002",
+        "contraindication_type": "dosage_exceeded"
+      },
+      "tags": ["儿童", "剂量超限", "布洛芬"]
+    },
+    {
+      "id": "ped_dose_007",
+      "title": "儿童剂量-年龄12岁-视为成人边界",
+      "category": "pediatric_dosage",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PED_007>",
+        "age": 12,
+        "weight": 40.0,
+        "pregnancy": false,
+        "medication": "阿莫西林",
+        "dosage": 500,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "none",
+        "message": "成人剂量范围",
+        "rule_id": "PED_003"
+      },
+      "tags": ["儿童", "成人边界", "阿莫西林"]
+    },
+    {
+      "id": "ped_dose_008",
+      "title": "儿童剂量-年龄5岁-剂量在上限内",
+      "category": "pediatric_dosage",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PED_008>",
+        "age": 5,
+        "weight": 18.0,
+        "pregnancy": false,
+        "medication": "对乙酰氨基酚",
+        "dosage": 150,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "none",
+        "message": "剂量正常",
+        "rule_id": "PED_001"
+      },
+      "tags": ["儿童", "剂量正常", "对乙酰氨基酚"]
+    },
+    {
+      "id": "ped_dose_009",
+      "title": "儿童剂量-年龄5岁-剂量超出上限",
+      "category": "pediatric_dosage",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PED_009>",
+        "age": 5,
+        "weight": 18.0,
+        "pregnancy": false,
+        "medication": "对乙酰氨基酚",
+        "dosage": 250,
+        "route": "口服"
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "儿童剂量超出上限",
+        "rule_id": "PED_002",
+        "contraindication_type": "dosage_exceeded"
+      },
+      "tags": ["儿童", "剂量超限", "对乙酰氨基酚"]
+    },
+    {
+      "id": "ped_dose_010",
+      "title": "儿童剂量-年龄7岁-静脉给药剂量边界",
+      "category": "pediatric_dosage",
+      "input_data": {
+        "patient_id": "<EXAMPLE_PED_010>",
+        "age": 7,
+        "weight": 23.0,
+        "pregnancy": false,
+        "medication": "头孢曲松",
+        "dosage": 1000,
+        "route": "静脉"
+      },
+      "expected_output": {
+        "warning_level": "warning",
+        "message": "儿童静脉剂量需确认",
+        "rule_id": "PED_004",
+        "contraindication_type": "route_dosage_confirm"
+      },
+      "tags": ["儿童", "静脉给药", "头孢曲松"]
+    }
+  ]
+}
